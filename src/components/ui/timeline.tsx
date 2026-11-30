@@ -45,7 +45,7 @@ export const Timeline = ({
       ref={containerRef}
     >
       <div className="max-w-7xl mx-auto pt-6 sm:pt-12 px-3 md:px-8 lg:px-10">
-        <h2 className="text-2xl md:text-4xl font-semibold mb-2 text-gray-900 dark:text-gray-100 max-w-4xl tracking-tight">
+        <h2 className="text-2xl md:text-4xl font-semibold mb-2 text-gray-900 dark:text-gray-100 max-w-4xl tracking-[-1px] md:tracking-[-2px]">
           {title}
         </h2>
         <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base max-w-md">

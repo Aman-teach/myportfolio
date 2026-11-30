@@ -37,7 +37,7 @@ const AvatarBox = ({ mobile = false }: AvatarBoxProps) => {
         </span>
         <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
           <Typewriter
-            words={["Video Editor", "Short-Form Specialist"]}
+            words={["Video Editor", "Content Strategist"]}
             loop
             cursor
           />

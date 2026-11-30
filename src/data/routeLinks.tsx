@@ -30,11 +30,12 @@ const links: RouteLink[] = [
     name: "About",
     icon: <FaRegUserCircle/>
   },
-  {
-    path: "/tools",
-    name: "Tools",
-    icon: <FaRegUserCircle/>
-  },
+  // To re-enable Tools in the sidebar, uncomment the block below:
+  // {
+  //   path: "/tools",
+  //   name: "Tools",
+  //   icon: <FaRegUserCircle/>
+  // },
   {
     path: "/contact",
     name: "Contact",

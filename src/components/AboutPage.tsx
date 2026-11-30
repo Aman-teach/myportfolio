@@ -4,30 +4,27 @@ import GetInTouchButton from "@/components/Common/GetInTouchButton";
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import { siteConfig } from "@/config/site.config";
 
-const SKILLS = [
-  "Premiere Pro",
-  "CapCut",
-  "Video Editing",
-  "Short-Form",
-  "Branding",
-  "Logo Design",
-];
-
 const SECTIONS = [
   {
-    title: "Who I Am",
-    content:
-      "Self-taught video editor from Himachal Pradesh. I make short-form videos, mostly talking-head stuff, and I care a lot about keeping people watching past the first few seconds. I'm also in college, about a year left.",
+    title: "Who I am",
+    paragraphs: [
+      "I am a self taught video editor from Himachal Pradesh. I am in college, about a year left. I started making videos because I wanted to understand why some videos get watched and some get skipped.",
+    ],
   },
   {
-    title: "What I Do",
-    content:
-      "I edit videos and build brands for doctors and clinics, mainly dermatologists. That means the logo, how the Instagram page looks, and the videos that go on it. I do it all myself, from the first idea to the final export. Run under Raw Brand Media.",
+    title: "What I do",
+    paragraphs: [
+      "I work as a freelancer for health professionals. I plan the content, write the script, edit the video, and post it. I care about the first few seconds, because that is where people decide to stay or leave. I also care about the content being right for the person and their patients, not just looking good.",
+    ],
   },
   {
-    title: "My Journey",
-    content:
-      "I started with Instagram theme pages. I grew one, sold it, and learned how attention works online by doing it, not by watching a course. After that I edited videos for an international client, then started my own agency, Atlas Media. It didn't work out the way I wanted, so I shut it down, kept what I learned, and started Raw Brand Media. Since then I've worked with Byron and client productions on their videos, and Byron even recorded a review for me. No connections, no roadmap. I'm just posting the work as it happens.",
+    title: "My journey",
+    paragraphs: [
+      "I started in 2022 with Instagram theme pages. I grew one, and sold it to a foreign podcast studio. I do not have that page now.",
+      "I tried to start my own agency, Atlas Media. Due to some reason, I shut it down. That taught me more than the pages did. I learned I work better when I focus on one client at a time, and do the work properly.",
+      "I learned how attention works online by doing it, not by watching a course.",
+      "And now implementing all those things in real world.",
+    ],
   },
 ];
 
@@ -37,33 +34,29 @@ const AboutPage = () => {
       <BackgroundBeams />
 
       <div className="relative z-10 space-y-4 md:space-y-6">
-        <ContainerTitle title={siteConfig.name} />
+        <div className="space-y-2">
+          <ContainerTitle title={siteConfig.name} />
+          <h3 className="text-sm uppercase tracking-wide text-gray-500 dark:text-gray-400 font-mono">
+            Content Strategist and Video Editor
+          </h3>
+        </div>
 
-        <h3 className="text-sm uppercase tracking-wide text-gray-500 dark:text-gray-400 font-mono">
-          {siteConfig.role}
-        </h3>
-
-        <ul className="flex flex-wrap gap-1.5 md:gap-2">
-          {SKILLS.map((skill) => (
-            <li
-              key={skill}
-              className="px-3 py-1 bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 rounded-full text-xs font-medium border border-gray-200 dark:border-zinc-700"
-            >
-              {skill}
-            </li>
-          ))}
-        </ul>
-
-        <div className="space-y-6 pt-2">
-          {SECTIONS.map(({ title, content }) => (
-            <section key={title} className="space-y-1.5">
+        <div className="space-y-6 pt-2 border-t border-gray-200/80 dark:border-gray-800/80">
+          {SECTIONS.map(({ title, paragraphs }) => (
+            <section key={title} className="space-y-2 pt-2">
               <h4 className="text-base md:text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {title}
               </h4>
-              <p
-                className="text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300"
-                dangerouslySetInnerHTML={{ __html: content }}
-              />
+              <div className="space-y-3">
+                {paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </section>
           ))}
         </div>

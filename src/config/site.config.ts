@@ -19,6 +19,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/amankumar458/",
     github: "",
     instagram: "https://www.instagram.com/raw.byaman/",
+    whatsapp: "https://wa.me/917876459094",
     medium: "",
   },
 
@@ -32,7 +33,7 @@ export const siteConfig = {
   nav: [
     { name: "Case Studies", path: "/projects", description: "Breakdowns of my edits." },
     { name: "Experience", path: "/experience", description: "Where I've worked." },
-    { name: "Tools", path: "/tools", description: "Software and hardware I use." },
+    // { name: "Tools", path: "/tools", description: "Software and hardware I use." },
     { name: "Contact", path: "/contact", description: "Get in touch." },
   ],
 } as const;

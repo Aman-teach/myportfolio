@@ -6,12 +6,14 @@ import { ShortformVideo } from '@/data/shortformVideos';
 type ShortformCardProps = {
   video: ShortformVideo;
   index?: number;
+  aspect?: "9/16" | "16/9";
 };
 
-const ShortformCard = ({ video, index = 0 }: ShortformCardProps) => {
+const ShortformCard = ({ video, index = 0, aspect = "9/16" }: ShortformCardProps) => {
   const { title, wistiaId, thumbnail } = video;
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const isWide = aspect === "16/9";
   const posterImage = thumbnail || (wistiaId ? `https://embed-ssl.wistia.com/deliveries/${wistiaId}.jpg?image_crop_resized=720x1280` : "");
   const formattedIndex = String(index + 1).padStart(2, '0');
 
@@ -20,17 +22,17 @@ const ShortformCard = ({ video, index = 0 }: ShortformCardProps) => {
       {/* Top Header Bar */}
       <div className="flex items-center justify-between px-3 py-2 bg-gray-50/80 dark:bg-[#121318] border-b border-gray-100 dark:border-zinc-800/70">
         <span className="text-[10px] font-mono font-medium text-gray-500 dark:text-zinc-400">
-          {formattedIndex} / SHORT-FORM
+          {formattedIndex} / {isWide ? "LONG-FORM" : "SHORT-FORM"}
         </span>
         <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          Talking Head
+          {isWide ? "YouTube / Deep Dive" : "Talking Head"}
         </span>
       </div>
 
-      {/* 9:16 Video Frame */}
+      {/* Video Frame */}
       <div 
-        className="relative w-full aspect-[9/16] bg-black overflow-hidden cursor-pointer select-none"
+        className={`relative w-full ${isWide ? "aspect-video" : "aspect-[9/16]"} bg-black overflow-hidden cursor-pointer select-none`}
         onClick={() => setIsPlaying(true)}
       >
         {isPlaying ? (
@@ -49,7 +51,7 @@ const ShortformCard = ({ video, index = 0 }: ShortformCardProps) => {
                 alt={title || "Video edit"}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-103"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes={isWide ? "100vw" : "(max-width: 640px) 100vw, 50vw"}
               />
             )}
 

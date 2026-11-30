@@ -7,6 +7,7 @@ import {Project, ProjectActiveEnum, ProjectArchivedEnum} from "@/types/project.t
 import Image from 'next/image';
 import { FollowerPointerCard } from '@/components/ui/following-pointer';
 import { Star } from 'lucide-react';
+import { getTagColorClass } from "@/helpers/styleFunctions";
 
 type ProjectCardProps = {
   item: Project
@@ -144,11 +145,11 @@ const ProjectCard = ({item}: ProjectCardProps) => {
 
                 <div>
                   <div
-                    className="flex gap-1 overflow-hidden"
+                    className="flex flex-wrap gap-1.5"
                   >
-                    {tags?.map((tag, index) => (
+                    {tags?.map((tag) => (
                       <span
-                        className="bg-zinc-100 text-primary text-xs px-2 py-0.5 rounded-full line-clamp-1"
+                        className={`text-[11px] px-2 py-0.5 rounded-full font-medium border whitespace-nowrap ${getTagColorClass(tag)}`}
                         key={tag}
                       >
                         {tag}

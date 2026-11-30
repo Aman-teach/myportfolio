@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import experiencesData from "@/data/experiencesData.ts";
+import experiencesData, { experienceTools } from "@/data/experiencesData.ts";
 import { Timeline } from '@/components/ui/timeline';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ExternalLink, Play } from 'lucide-react';
 import SEO from "@/components/SEO";
 import { siteConfig } from "@/config/site.config";
+import { getToolDotColor } from "@/helpers/styleFunctions";
 import {
   Dialog,
   DialogContent,
@@ -94,9 +95,11 @@ const JourneyPage: React.FC = () => {
           </span>
         </div>
 
-        <p className='text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl'>
-          {exp.description}
-        </p>
+        {exp.description && (
+          <p className='text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl'>
+            {exp.description}
+          </p>
+        )}
 
         {exp.points && exp.points.length > 0 && (
           <ul className="text-gray-600 dark:text-gray-300 text-xs md:text-sm space-y-1.5 pt-1">
@@ -148,6 +151,24 @@ const JourneyPage: React.FC = () => {
             title="Experience"
             description="Where I've worked, agency productions, and creator sprints."
           />
+        </div>
+
+        {/* Tools */}
+        <div className="max-w-7xl mx-auto px-3 md:px-8 lg:px-10 pt-4 pb-8 border-t border-gray-200/80 dark:border-gray-800/80 space-y-3">
+          <h3 className="text-xs font-semibold tracking-widest text-gray-500 uppercase">
+            Tools
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {experienceTools.map((tool) => (
+              <span
+                key={tool}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-800 dark:text-zinc-200 bg-white dark:bg-zinc-900/90 px-2.5 py-1 rounded-md border border-gray-200/90 dark:border-zinc-800 shadow-2xs whitespace-nowrap transition-colors hover:border-gray-300 dark:hover:border-zinc-700"
+              >
+                <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${getToolDotColor(tool)}`} />
+                {tool}
+              </span>
+            ))}
+          </div>
         </div>
 
         {siteConfig.resume && (

@@ -33,15 +33,28 @@ const HomePage = ({ featuredContent }: HomePageProps) => {
           </div>
 
           {/* Showreel Container */}
-          <div className="pt-2">
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-black shadow-sm transition-all hover:border-gray-300 dark:hover:border-gray-700">
-              <iframe
-                src="https://fast.wistia.net/embed/iframe/335ntsw27r?playerColor=000000"
-                title="Aman Showreel"
-                className="absolute top-0 left-0 w-full h-full border-0"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              />
+          <div className="pt-3">
+            <div className="group relative rounded-2xl border border-gray-200/90 dark:border-zinc-800 bg-white dark:bg-[#0d0e12] p-2 sm:p-3 shadow-lg hover:shadow-xl transition-all duration-300 ring-1 ring-black/5 dark:ring-white/5">
+              {/* Top Cinema Bar */}
+              <div className="flex items-center justify-between px-2 pb-2.5 pt-0.5">
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[11px] font-mono font-semibold tracking-widest uppercase text-gray-700 dark:text-zinc-300">
+                    Showreel
+                  </span>
+                </div>
+              </div>
+
+              {/* 16:9 Video Player */}
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-gray-200/60 dark:border-zinc-800/80 shadow-inner">
+                <iframe
+                  src="https://fast.wistia.net/embed/iframe/335ntsw27r?playerColor=000000"
+                  title="Aman Showreel"
+                  className="absolute top-0 left-0 w-full h-full border-0"
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                />
+              </div>
             </div>
           </div>
         </section>

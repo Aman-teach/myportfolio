@@ -32,18 +32,18 @@ const HomePage = ({ featuredContent }: HomePageProps) => {
             </p>
           </div>
 
-          {/* Showreel Container (uncomment when showreel is ready)
+          {/* Showreel Container */}
           <div className="pt-2">
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900/60 shadow-sm transition-all hover:border-gray-300 dark:hover:border-gray-700">
+            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-black shadow-sm transition-all hover:border-gray-300 dark:hover:border-gray-700">
               <iframe
-                src="https://player.vimeo.com/video/76979871?title=0&byline=0&portrait=0"
+                src="https://fast.wistia.net/embed/iframe/335ntsw27r?playerColor=000000"
+                title="Aman Showreel"
                 className="absolute top-0 left-0 w-full h-full border-0"
-                allow="autoplay; fullscreen; picture-in-picture"
+                allow="autoplay; fullscreen"
                 allowFullScreen
               />
             </div>
           </div>
-          */}
         </section>
 
         {/* The problem I see in health content */}
